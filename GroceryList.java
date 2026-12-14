@@ -63,7 +63,7 @@ public class GroceryList{
         try{
             /* WRONG//set up original file to output
             FileOutputStream fileStream = new FileOutputStream(file);
-            PrintWriter fileWriter = new PrintWriter(fileStream);
+            PrintWriter fileWriterjava = new PrintWriter(fileStream);
 
             //set up temp file to input
             FileInputStream tempStream = new FileInputStream(temp);
@@ -182,8 +182,8 @@ public class GroceryList{
         String fileEnding;
         
         //get the name of the file tobe read
-        System.out.print("Enter the name of the recipt: ");
         do{
+            System.out.print("Enter the name of the recipt: ");
             recipt = scanner.nextLine();
             //System.out.println(recipt);
             fileEnding = recipt.substring((recipt.length() - 4), recipt.length());

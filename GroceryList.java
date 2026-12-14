@@ -194,7 +194,7 @@ public class GroceryList{
 
         //create object
         GroceryList groc = new GroceryList(recipt);
-        String lineEater;
+        //String lineEater;
 
         //read the file
         groc.readGrocList();
@@ -235,7 +235,7 @@ public class GroceryList{
                 groc.readGrocList();
             }
 
-
+            scanner.close();
         /*
         String choice;
         do{

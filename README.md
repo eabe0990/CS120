@@ -1,15 +1,23 @@
 Esther Abe
+
 Prof. Sun
+
 CS120
+
 12/13/2026
 
+#############################################################
+
 CS120 Project: GroceryList
+
 This project takes in a file of a items and their prices and allows the user to add items and take away items
 
 Installation
+
 You only need to install GroceryList.java itself, grocerylistw1 & grocerylistw2 are simply lists you cna use in th eprogram that are already properly formatted to be readable for the program
 
 How to use:
+
 Run GroceryList.java and input a properly formatted file
 This file must be a .txt file or you will not be allowed to continue
 You will be shown the current contents of the file numbered in order

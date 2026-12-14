@@ -1,5 +1,6 @@
 import java.util.Scanner;
-//import java.nio.file.Files;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -70,6 +71,7 @@ public class GroceryList{
 
             int lineCounter = 1; //tracks the line so the right item is deleted
             String deleted = ""; //holds the delete line to be printed at the end
+            boolean found = false; //will tell if the line was found or not
 
             //sets up temporary file to be written into
             FileOutputStream tempStream = new FileOutputStream(temp, false);
@@ -86,9 +88,10 @@ public class GroceryList{
 
                 if(lineCounter == itemID){
                     deleted = line;
+                    found = true;
                 }
                 else{
-                    tempWriter.print(line);
+                    tempWriter.print(line + "\n");
                 }
 
                 lineCounter = lineCounter + 1;
@@ -98,9 +101,16 @@ public class GroceryList{
             fileScanner.close();
 
             //??? I need to make temp the new normal one but how do I do that I will do it here once I figure it out tho
+            Files.move(temp.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING);
 
             //prints the deleted item
-            System.out.printf("%s has been deleted from the grocery list.", deleted);
+            if(found){
+                System.out.printf("%s has been deleted from the grocery list.", deleted);
+            }
+            else{
+                System.out.println("Item not found");
+            }
+            
         }
         catch(IOException e){
             System.out.println(e.getMessage());
@@ -123,7 +133,7 @@ public class GroceryList{
             writer.println(item);
 
             writer.close();
-            System.out.printf("%s is added to the Grocery List!", item);
+            System.out.printf("%n%s is added to the Grocery List!%n", item);
         }
         catch (IOException e){
             System.out.println(e.getMessage());
@@ -172,35 +182,84 @@ public class GroceryList{
         String fileEnding;
         
         //get the name of the file tobe read
-        System.out.println("Enter the name of the recipt: ");
+        System.out.print("Enter the name of the recipt: ");
         do{
             recipt = scanner.nextLine();
+            //System.out.println(recipt);
             fileEnding = recipt.substring((recipt.length() - 4), recipt.length());
-        }while(fileEnding.equals(".txt"));
+            //System.out.println(fileEnding);
+        }while(!fileEnding.equals(".txt"));
+        System.out.println();
 
 
         //create object
         GroceryList groc = new GroceryList(recipt);
+        String lineEater;
 
         //read the file
         groc.readGrocList();
+        System.out.println();
 
         //actions choice
+        //i tried ot make this in a do while but it absolutly refused to wokr so we're scrapping that
+        String choice;
+
+        System.out.print("A) Add Item\nB) Delete Item\nC) Print Receipt\n");
+        System.out.print("Enter the corresponding letter to the action you want: ");
+        choice = scanner.nextLine();
+
+        if(choice.equals("A")){
+                System.out.print("Enter the name of the item you want to add: ");
+                String itemName = scanner.nextLine();
+                //System.out.printf("scanner is taking in %s", itemName);
+
+                System.out.print("Enter the price of the item: ");
+                Double itemCost = scanner.nextDouble();
+
+                String item = String.format("%s-%.2f", itemName, itemCost);
+                groc.addGrocItem(item);
+                System.out.println();
+            }
+            //delete item
+            else if(choice.equals("B")){
+                System.out.print("Enter the number of the item you want to delete: ");
+                int itemNumber = scanner.nextInt();
+                System.out.println();
+
+                groc.deleteGrocItem(itemNumber);
+                System.out.println();
+            }
+            //print to screen
+            else if(choice.equals("C")){
+                System.out.println();
+                groc.readGrocList();
+            }
+
+
+        /*
         String choice;
         do{
-            System.out.print("A) Add Item\nB)Delete Item\nC)Print Receipt\nD)End Session\n");
-            System.out.print("Enter the corresponding letter to the action you want: ");
-            choice = scanner.next();
+            System.out.print("A) Add Item\nB) Delete Item\nC) Print Receipt\nAny others) End Session\n");
+            //System.out.print("Enter the corresponding letter to the action you want: ");
+            //lineEater = scanner.nextLine
+            do{
+                System.out.print("Enter the corresponding letter to the action you want: ");
+                choice = scanner.nextLine();
+            }while(choice.equals("\n") || choice.equals(" "));
+            //choice = scanner.nextLine();
+            //if(choice.equals("\n"))
+            //System.out.printf("Your choice is: %s", choice);
 
             //add item
             if(choice.equals("A")){
                 System.out.print("Enter the name of the item you want to add: ");
                 String itemName = scanner.nextLine();
+                //System.out.printf("scanner is taking in %s", itemName);
 
                 System.out.print("Enter the price of the item: ");
                 Double itemCost = scanner.nextDouble();
 
-                String item = String.format("%s - %f", itemName, itemCost);
+                String item = String.format("%s-%.2f", itemName, itemCost);
                 groc.addGrocItem(item);
             }
             //delete item
@@ -219,10 +278,10 @@ public class GroceryList{
             }
 
         }
-        while(!(choice.equals("A") || choice.equals("B") || choice.equals("C")));
+        while(choice.equals("A") || choice.equals("B") || choice.equals("C"));
         
         System.out.println("Thank you! Goodbye");
         scanner.close();
-
+        */
     }
 }
